@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} · EduLens{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>{{ student.name }}</h1>
+      <p class="muted">Roll No. {{ student.roll_number }} &middot; Class {{ student.class_name }}{% if student.section %}-{{ student.section }}{% endif %}</p>
+    </div>
+    <div class="row-actions">
+      <span class="badge badge-{{ risk_class }}">{{ risk_label }}</span>
+      <a href="{{ url_for('edit_student', student_id=student.id) }}" class="btn btn-sm">Edit</a>
+      <form method="post" action="{{ url_for('delete_student', student_id=student.id) }}"
+            onsubmit="return confirm('Delete this student? This cannot be undone.');" style="display:inline;">
+        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="profile-grid">
+    <div class="card">
+      <h3>Academic Indicators</h3>
+      <div class="metric-row"><span>Marks</span><strong>{{ student.marks_percentage }}%</strong></div>
+      <div class="metric-row"><span>Attendance</span><strong>{{ student.attendance_percentage }}%</strong></div>
+      <div class="metric-row"><span>Assignment Completion</span><strong>{{ student.assignment_completion }}%</strong></div>
+    </div>
+
+    <div class="card">
+      <h3>Behavioral Indicators</h3>
+      <div class="metric-row"><span>Class Participation</span><strong>{{ student.class_participation }}/10</strong></div>
+      <div class="metric-row"><span>Discipline Score</span><strong>{{ student.discipline_score }}/10</strong></div>
+      <div class="metric-row"><span>Peer Collaboration</span><strong>{{ student.peer_collaboration }}/10</strong></div>
+      <div class="metric-row"><span>Extracurricular Engagement</span><strong>{{ student.extracurricular_engagement }}/10</strong></div>
+    </div>
+
+    <div class="card card-wide">
+      <h3>Teacher Remarks</h3>
+      <p class="remarks">{{ student.teacher_remarks or "No remarks added." }}</p>
+    </div>
+
+    <div class="card card-wide">
+      <div class="card-head-row">
+        <h3>AI Summary &amp; Decision Guide</h3>
+        <button id="generate-btn" class="btn btn-primary btn-sm" data-student-id="{{ student.id }}">
+          {% if student.ai_summary %}Regenerate{% else %}Generate{% endif %} with Gemini
+        </button>
+      </div>
+      <div id="ai-summary-box" class="ai-summary-box">
+        {% if student.ai_summary %}
+          <pre class="ai-text">{{ student.ai_summary }}</pre>
+        {% else %}
+          <p class="muted" id="ai-placeholder">No summary generated yet. Click the button above to have Gemini analyze this student's profile.</p>
+        {% endif %}
+      </div>
+      <div id="ai-error" class="flash flash-error" style="display:none;"></div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

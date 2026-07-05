@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{% if student %}Edit{% else %}Add{% endif %} Student · EduLens{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <h1>{% if student %}Edit Student{% else %}Add New Student{% endif %}</h1>
+  </div>
+
+  <form method="post" class="form-card">
+    <div class="form-section">
+      <h3>Basic Info</h3>
+      <div class="form-grid">
+        <label>Full Name
+          <input type="text" name="name" required value="{{ student.name if student else '' }}">
+        </label>
+        <label>Roll Number
+          <input type="text" name="roll_number" required value="{{ student.roll_number if student else '' }}">
+        </label>
+        <label>Class
+          <input type="text" name="class_name" required placeholder="e.g. 10" value="{{ student.class_name if student else '' }}">
+        </label>
+        <label>Section
+          <input type="text" name="section" placeholder="e.g. A" value="{{ student.section if student else '' }}">
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Academic Indicators (Objective)</h3>
+      <div class="form-grid">
+        <label>Marks Percentage (%)
+          <input type="number" step="0.1" min="0" max="100" name="marks_percentage" value="{{ student.marks_percentage if student else 0 }}">
+        </label>
+        <label>Attendance Percentage (%)
+          <input type="number" step="0.1" min="0" max="100" name="attendance_percentage" value="{{ student.attendance_percentage if student else 0 }}">
+        </label>
+        <label>Assignment Completion (%)
+          <input type="number" step="0.1" min="0" max="100" name="assignment_completion" value="{{ student.assignment_completion if student else 0 }}">
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Behavioral Indicators (Rated 1–10)</h3>
+      <div class="form-grid">
+        <label>Class Participation
+          <input type="number" min="1" max="10" name="class_participation" value="{{ student.class_participation if student else 5 }}">
+        </label>
+        <label>Discipline Score
+          <input type="number" min="1" max="10" name="discipline_score" value="{{ student.discipline_score if student else 5 }}">
+        </label>
+        <label>Peer Collaboration
+          <input type="number" min="1" max="10" name="peer_collaboration" value="{{ student.peer_collaboration if student else 5 }}">
+        </label>
+        <label>Extracurricular Engagement
+          <input type="number" min="1" max="10" name="extracurricular_engagement" value="{{ student.extracurricular_engagement if student else 5 }}">
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Teacher Remarks (Qualitative)</h3>
+      <label>
+        <textarea name="teacher_remarks" rows="4" placeholder="Any additional observations about this student...">{{ student.teacher_remarks if student else '' }}</textarea>
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <a href="{{ url_for('dashboard') }}" class="btn">Cancel</a>
+      <button type="submit" class="btn btn-primary">{% if student %}Save Changes{% else %}Add Student{% endif %}</button>
+    </div>
+  </form>
+{% endblock %}

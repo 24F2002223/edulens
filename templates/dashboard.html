@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · EduLens{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>Class Overview</h1>
+      <p class="muted">Academic and behavioral insights across your students.</p>
+    </div>
+    <form class="filter-form" method="get">
+      <select name="class_name" onchange="this.form.submit()">
+        <option value="">All Classes</option>
+        {% for c in all_classes %}
+          <option value="{{ c }}" {% if c == selected_class %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-value">{{ total }}</div>
+      <div class="stat-label">Students</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ avg_marks }}%</div>
+      <div class="stat-label">Avg. Marks</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ avg_attendance }}%</div>
+      <div class="stat-label">Avg. Attendance</div>
+    </div>
+    <div class="stat-card stat-warn">
+      <div class="stat-value">{{ needs_attention_count }}</div>
+      <div class="stat-label">Needs Attention</div>
+    </div>
+    <div class="stat-card stat-risk">
+      <div class="stat-value">{{ at_risk_count }}</div>
+      <div class="stat-label">At Risk</div>
+    </div>
+  </div>
+
+  {% if students %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Roll No.</th>
+          <th>Class</th>
+          <th>Marks %</th>
+          <th>Attendance %</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        {% set risk_label, risk_class = s.overall_risk_flag() %}
+        <tr>
+          <td><a href="{{ url_for('student_profile', student_id=s.id) }}">{{ s.name }}</a></td>
+          <td>{{ s.roll_number }}</td>
+          <td>{{ s.class_name }}{% if s.section %} - {{ s.section }}{% endif %}</td>
+          <td>{{ s.marks_percentage }}</td>
+          <td>{{ s.attendance_percentage }}</td>
+          <td><span class="badge badge-{{ risk_class }}">{{ risk_label }}</span></td>
+          <td class="row-actions">
+            <a href="{{ url_for('student_profile', student_id=s.id) }}" class="btn btn-sm">View</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>No students yet.</p>
+    <a href="{{ url_for('new_student') }}" class="btn btn-primary">Add your first student</a>
+  </div>
+  {% endif %}
+{% endblock %}
