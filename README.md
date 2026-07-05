@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+This is still uncompleted version of project and it needs to be improvised
 # EduLens — Multi-Parameter Student Profiling System
 
 A simple Flask web app for capturing academic **and** behavioral student
@@ -85,5 +85,4 @@ edulens/
 - The risk flag in `models.py` (`overall_risk_flag`) uses a simple weighted
   formula — tune the weights to match your school's priorities.
 =======
-# edulens
->>>>>>> 278ab1fa36c005b192212de91dacd7095b8c453c
+
